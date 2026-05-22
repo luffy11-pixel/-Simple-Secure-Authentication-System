@@ -1,23 +1,3 @@
-"""
-secure_auth.py
-==============
-A professional user authentication system demonstrating a layered
-encryption pipeline: SHA-256 → DES-ECB → AES-ECB → RSA-OAEP.
-
-NOTE: This is an educational / demo project. Keys are stored alongside
-ciphertext for portability, which is NOT appropriate for production use.
-
-Structure
----------
-  config          – constants & paths
-  storage         – JSON persistence helpers
-  crypto          – hashing & encryption primitives
-  user_service    – registration & authentication logic
-  gui             – ttkbootstrap UI
-  cli             – terminal fallback
-  __main__        – entry point
-"""
-
 from __future__ import annotations
 
 import base64
@@ -138,20 +118,7 @@ class CryptoEngine:
 # user_service
 # ===========================================================================
 class UserService:
-    """
-    Business logic for registration and authentication.
 
-    Pipeline (register):
-        password ──SHA-256──▶ digest
-                  ──DES-ECB──▶ des_ct
-                  ──AES-ECB──▶ aes_ct
-                  ──RSA-OAEP─▶ stored ciphertext
-
-    Pipeline (authenticate):
-        password ──SHA-256──▶ digest
-                  ──DES-ECB──▶ des_ct
-                  ──AES-ECB──▶ aes_ct  ←── compared after RSA-decrypt of stored
-    """
 
     def __init__(
         self,
@@ -282,22 +249,7 @@ class CLI:
 # gui
 # ===========================================================================
 class AuthGUI:
-    """
-    Modern ttkbootstrap GUI for the authentication app.
-
-    Layout
-    ------
-    ┌─────────────────────────────────┐
-    │  🔐  SECURE AUTHENTICATION      │
-    │  ─────────────────────────────  │
-    │  Username  [___________________]│
-    │  Password  [___________] [Show] │
-    │                                 │
-    │        [Register] [Login]       │
-    │  ─────────────────────────────  │
-    │  ● Status bar                   │
-    └─────────────────────────────────┘
-    """
+  
 
     _ACCENT_OK = "success"
     _ACCENT_ERR = "danger"
